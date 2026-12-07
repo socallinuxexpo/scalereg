@@ -38,7 +38,7 @@
             <td>{{ attendee.id }}</td>
             <td>{{ attendee.full_name }}</td>
             <td>
-                <form method="post" action="../finish_checkin/">
+                <form method="post" action="../finish_check_in/">
                     <input type="hidden" name="id" value="{{ attendee.id }}">
                     <input type="submit" value="Check Me In">
                     {% csrf_token %}

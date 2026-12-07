@@ -4330,6 +4330,8 @@ class CheckInTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Search results for:')
         self.assertContains(response, 'Test User')
+        self.assertContains(
+            response, '<form method="post" action="../finish_check_in/">')
         self.assertContains(response, 'Check Me In')
 
     def test_check_in_search_success_only_email(self):
@@ -4345,6 +4347,8 @@ class CheckInTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Search results for:')
         self.assertContains(response, 'Test User')
+        self.assertContains(
+            response, '<form method="post" action="../finish_check_in/">')
         self.assertContains(response, 'Check Me In')
 
     def test_check_in_search_success_only_zip(self):
@@ -4360,6 +4364,8 @@ class CheckInTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Search results for:')
         self.assertContains(response, 'Test User')
+        self.assertContains(
+            response, '<form method="post" action="../finish_check_in/">')
         self.assertContains(response, 'Check Me In')
 
     def test_check_in_search_no_results_first_last_match(self):
