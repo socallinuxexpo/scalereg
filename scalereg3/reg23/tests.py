@@ -2044,10 +2044,10 @@ class SaleTest(TestCase):
         for key in self.post_data:
             post_data = self.post_data.copy()
             del post_data[key]
-            response = self.client.post('/reg23/sale/')
-            self.assertContains(response,
-                                'required vars missing',
-                                status_code=500)
+            response = self.client.post('/reg23/sale/', post_data)
+            expected = ('missing authcode'
+                        if key == 'AUTHCODE' else 'required vars missing')
+            self.assertContains(response, expected, status_code=500)
             self.assertEqual(Order.objects.count(), 0)
 
     def test_post_request_bad_result(self):
@@ -2056,14 +2056,14 @@ class SaleTest(TestCase):
         response = self.client.post('/reg23/sale/', post_data)
         self.assertContains(response,
                             'transaction did not succeed',
-                            status_code=500)
+                            status_code=200)
         self.assertEqual(Order.objects.count(), 0)
 
     def test_post_request_bad_response_message(self):
         post_data = self.post_data.copy()
         post_data['RESPMSG'] = 'BAD'
         response = self.client.post('/reg23/sale/', post_data)
-        self.assertContains(response, 'transaction declined', status_code=500)
+        self.assertContains(response, 'transaction declined', status_code=200)
         self.assertEqual(Order.objects.count(), 0)
 
     def test_post_request_order_already_exists(self):

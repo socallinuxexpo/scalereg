@@ -135,9 +135,11 @@ def check_sales_request(request, required_vars):
         if var not in request.POST:
             return HttpResponseServerError('required vars missing')
     if request.POST['RESULT'] != '0':
-        return HttpResponseServerError('transaction did not succeed')
+        return HttpResponse('transaction did not succeed')
     if request.POST['RESPMSG'] != 'Approved':
-        return HttpResponseServerError('transaction declined')
+        return HttpResponse('transaction declined')
+    if not request.POST.get('AUTHCODE'):
+        return HttpResponseServerError('missing authcode')
     return None
 
 
@@ -884,7 +886,6 @@ def sale(request):
         'PHONE',
         'EMAIL',
         'AMOUNT',
-        'AUTHCODE',
         'PNREF',
         'RESULT',
         'RESPMSG',
