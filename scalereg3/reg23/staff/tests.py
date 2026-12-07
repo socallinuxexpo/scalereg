@@ -172,6 +172,10 @@ class CashPaymentTest(TestCase):
         self.assertContains(response, 'Cash Payment')
         self.assertContains(response, 'First Name')
         self.assertContains(response, 'CASH - Cash Pass - $50.00')
+        self.assertContains(
+            response,
+            '<a href="../check_in/">look up their invalid registration</a>',
+            html=True)
         self.assertNotContains(response, 'Full Pass')
 
     def test_get_request_not_logged_in(self):
