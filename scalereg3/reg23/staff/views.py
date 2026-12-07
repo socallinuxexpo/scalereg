@@ -73,9 +73,9 @@ def cash_payment(request):
 
     try:
         with transaction.atomic():
+            attendee.order.save()
             attendee.save()
             form.save_m2m()
-            attendee.order.save()
     except IntegrityError:
         return render(
             request, 'reg_staff_cash_payment.html', {
@@ -118,8 +118,8 @@ def cash_payment_registered(request):
     add_cash_order_to_attendee(attendee, attendee.ticket_cost())
     try:
         with transaction.atomic():
-            attendee.save()
             attendee.order.save()
+            attendee.save()
     except IntegrityError:
         return render(
             request, 'reg_staff_cash_payment_registered.html', {
